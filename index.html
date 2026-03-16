@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stablecoins, dépôts tokenisés et CBDC — Le nouveau système monétaire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#0F1B3D;--deep:#1A3A6B;--teal:#0D9488;--tealL:#14B8A6;--mint:#5EEAD4;--gold:#F59E0B;--goldD:#D97706;--off:#F0F4F8;--ltG:#E2E8F0;--mdG:#94A3B8;--dk:#1E293B;--red:#EF4444;--blue:#CADCFC}
+body{font-family:'DM Sans',sans-serif;color:var(--dk);background:var(--off);overflow-x:hidden}
+h1,h2,h3,.sn{font-family:'DM Serif Display',serif}
+.container{max-width:1100px;margin:0 auto;padding:0 1.5rem}
+section{padding:4rem 0}
+
+/* HERO — Slide 1 */
+.hero{background:linear-gradient(135deg,var(--navy),#132952,var(--deep));color:#fff;padding:6rem 2rem 5rem;position:relative;overflow:hidden;text-align:center}
+.hero::before{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;background:var(--teal);opacity:.08;border-radius:50%}
+.hero::after{content:'';position:absolute;bottom:-80px;left:-80px;width:300px;height:300px;background:var(--gold);opacity:.06;border-radius:50%}
+.hero *{position:relative;z-index:1}
+.hero h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.15;margin-bottom:1rem}
+.hero .sub{font-size:1.1rem;color:var(--mint);max-width:600px;margin:0 auto}
+.hero .date{color:var(--mdG);font-size:.9rem;margin-top:1.5rem}
+.gl{width:120px;height:3px;background:var(--gold);margin:1.2rem auto;opacity:.6}
+
+/* DIVIDER — Slides 2, 10, 14 */
+.divider{background:linear-gradient(135deg,var(--teal),#0F7B73);color:#fff;padding:4rem 2rem;text-align:center;position:relative;overflow:hidden}
+.divider::before{content:'';position:absolute;top:-60px;right:-60px;width:250px;height:250px;background:#fff;opacity:.04;border-radius:50%}
+.divider::after{content:'';position:absolute;bottom:-50px;left:-50px;width:200px;height:200px;background:var(--gold);opacity:.05;border-radius:50%}
+.divider *{position:relative;z-index:1}
+.sn{font-size:3.5rem;opacity:.25;margin-bottom:.3rem}
+.divider h2{font-size:clamp(1.8rem,4vw,2.8rem)}
+.divider p{color:rgba(255,255,255,.7);font-size:1rem;max-width:600px;margin:.5rem auto 0}
+.divider .gold-bar{width:100px;height:3px;background:var(--gold);margin:.8rem auto;opacity:.7}
+
+/* Section title */
+.st{margin-bottom:2rem}
+.st h2{font-size:clamp(1.4rem,3vw,2rem);color:var(--navy);margin-bottom:.4rem}
+.st .ac{width:55px;height:3px;background:var(--teal);margin-bottom:.6rem}
+.st p{color:var(--mdG);font-size:.92rem;max-width:700px}
+
+/* Takeaway */
+.tw{background:var(--navy);color:var(--gold);padding:.9rem 1.3rem;border-radius:8px;font-style:italic;font-size:.92rem;margin-top:2rem}
+
+/* Stats — Slide 3 */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem;margin-bottom:2rem}
+.sc{border-radius:12px;padding:1.8rem 1.2rem;text-align:center;color:#fff}
+.sc.t{background:var(--teal)}.sc.n{background:var(--navy)}.sc.g{background:var(--goldD)}
+.sc .num{font-family:'DM Serif Display',serif;font-size:2.4rem;font-weight:700}
+.sc .lbl{font-size:.82rem;color:rgba(255,255,255,.7);margin-top:.3rem}
+.drivers{display:flex;flex-direction:column;gap:.8rem;margin-bottom:1rem}
+.dr{display:flex;align-items:center;gap:1rem;padding:.9rem 1.1rem;background:#fff;border-radius:10px;border-left:4px solid var(--teal);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.dr .di{width:32px;height:32px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.85rem}
+.dr .di.t{background:var(--teal)}.dr .di.d{background:var(--deep)}.dr .di.g{background:var(--goldD)}
+
+/* Comparison — Slide 4 */
+.cmp{width:100%;border-collapse:separate;border-spacing:0;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.cmp th{padding:.7rem .9rem;font-size:.88rem;text-align:left;color:#fff}
+.cmp th.ht{background:var(--teal)}.cmp th.hd{background:var(--deep)}.cmp th.hn{background:var(--navy)}
+.cmp td{padding:.55rem .9rem;font-size:.85rem;border-bottom:1px solid var(--ltG)}
+.cmp td:first-child{font-weight:700;color:var(--navy);background:var(--off);border-left:3px solid var(--gold)}
+.cmp tr:last-child td{border-bottom:none}
+.cmp tr:nth-child(even) td:not(:first-child){background:var(--off)}
+
+/* Actors row — Slide 5 */
+.actors{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;margin:1.5rem 0}
+.actor{flex:1;min-width:120px;max-width:170px;border-radius:8px;padding:.8rem .5rem;color:#fff;text-align:center;font-size:.72rem;line-height:1.35}
+.actor h5{font-size:.7rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:.4rem;font-family:'DM Sans',sans-serif;font-weight:700}
+.actor.t{background:var(--teal)}.actor.dp{background:var(--deep)}.actor.nv{background:var(--navy)}.actor.gd{background:var(--goldD)}
+.fa{color:var(--gold);font-size:1.2rem;margin:0 .15rem}
+
+/* Flow steps */
+.flow{display:flex;align-items:stretch;gap:.4rem;flex-wrap:wrap;justify-content:center;margin:1.5rem 0}
+.fs{flex:1;min-width:170px;max-width:230px;border-radius:10px;padding:1rem .8rem;color:#fff;text-align:center}
+.fs.t{background:var(--teal)}.fs.dp{background:var(--deep)}.fs.nv{background:var(--navy)}.fs.gd{background:var(--goldD)}.fs.gr{background:var(--mdG)}
+.fs h4{font-size:.78rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:.4rem;font-family:'DM Sans',sans-serif;font-weight:700}
+.fs p{font-size:.8rem;opacity:.85;line-height:1.4}
+
+/* Step cards (numbered) */
+.steps{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin:1.5rem 0}
+.step{flex:1;min-width:200px;max-width:260px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.step-top{height:4px}.step-top.t{background:var(--teal)}.step-top.dp{background:var(--deep)}.step-top.nv{background:var(--navy)}.step-top.gd{background:var(--goldD)}
+.step-body{padding:1rem}
+.step-body .snum{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;color:#fff;font-weight:700;font-size:.85rem;margin-right:.5rem}
+.snum.t{background:var(--teal)}.snum.dp{background:var(--deep)}.snum.nv{background:var(--navy)}.snum.gd{background:var(--goldD)}
+.step-body h4{display:inline;font-size:.95rem;color:var(--navy);font-family:'DM Sans',sans-serif}
+.step-body p{margin-top:.5rem;font-size:.85rem;color:var(--dk);line-height:1.45}
+
+/* SWIFT comparison — Slide 6 */
+.swift-row{display:flex;gap:.3rem;flex-wrap:wrap;justify-content:center;margin:.8rem 0}
+.swift-box{flex:1;min-width:140px;max-width:210px;border-radius:8px;padding:.7rem .5rem;text-align:center;color:#fff;font-size:.82rem}
+.swift-box.gr{background:var(--mdG)}
+.swift-note{font-size:.88rem;margin:.5rem 0}
+.swift-note.red{color:var(--red)}.swift-note.tl{color:var(--teal)}
+
+/* Diff box — Slide 7 */
+.diffbox{background:var(--off);border-radius:10px;padding:1.2rem 1.5rem;margin-top:1.5rem}
+.diffbox h4{font-size:1rem;color:var(--navy);margin-bottom:.6rem;font-family:'DM Sans',sans-serif;font-weight:700}
+.diffbox li{padding:.3rem 0;font-size:.88rem}
+
+/* CBDC wholesale — Slide 8 */
+.cbdc-layer{margin:.5rem 0}
+.cbdc-layer h4{font-size:.85rem;color:var(--teal);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:.5rem;font-family:'DM Sans',sans-serif}
+.cbdc-layer.money h4{color:var(--navy)}
+.cbdc-note{background:var(--off);border-radius:8px;padding:1rem 1.2rem;font-size:.88rem;margin-top:1rem;color:var(--dk);line-height:1.5}
+
+/* Layers — Slide 9 */
+.layers{display:flex;flex-direction:column;gap:.4rem;margin:1.5rem 0}
+.layer{border-radius:10px;padding:1.1rem 1.3rem;color:#fff}
+.layer.nv{background:var(--navy)}.layer.dp{background:var(--deep)}.layer.t{background:var(--teal)}
+.layer h4{font-size:.95rem;margin-bottom:.3rem;font-family:'DM Sans',sans-serif;font-weight:700}
+.layer p{font-size:.85rem;opacity:.8}
+.larr{text-align:center;font-size:.85rem;color:var(--mdG);padding:.15rem 0}
+
+/* Cards — Slides 11, 13 */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.3rem}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.ch{padding:.9rem 1.1rem;color:#fff;display:flex;align-items:center;gap:.6rem}
+.ch.t{background:var(--teal)}.ch.dp{background:var(--deep)}.ch.nv{background:var(--navy)}
+.ch h3{font-size:1.05rem;font-family:'DM Sans',sans-serif;font-weight:700}
+.ch small{opacity:.7;font-size:.78rem;font-weight:400;display:block}
+.ctag{display:inline-block;padding:.2rem .65rem;font-size:.72rem;font-weight:600;border-radius:16px;margin:1rem 1.1rem 0}
+.ctag.t{background:rgba(13,148,136,.1);color:var(--teal)}.ctag.dp{background:rgba(26,58,107,.1);color:var(--deep)}.ctag.nv{background:rgba(15,27,61,.1);color:var(--navy)}
+.cb{padding:0 1.1rem 1.1rem}
+.cb ul{list-style:none;padding:0;margin-top:.6rem}
+.cb li{padding:.35rem 0 .35rem 1.1rem;position:relative;font-size:.88rem}
+.cb li::before{content:'';position:absolute;left:0;top:.55rem;width:5px;height:5px;border-radius:50%;background:var(--teal)}
+
+/* Bank rows — Slide 12 */
+.brows{display:flex;flex-direction:column;gap:.6rem}
+.brow{display:flex;align-items:center;gap:.8rem;padding:.85rem 1.1rem;background:#fff;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.04);flex-wrap:wrap}
+.brow .bn{font-weight:700;font-size:.95rem;color:var(--navy);min-width:130px}
+.brow .bt{padding:.18rem .55rem;border-radius:14px;font-size:.7rem;font-weight:600;color:#fff;flex-shrink:0}
+.bt.t{background:var(--teal)}.bt.dp{background:var(--deep)}.bt.nv{background:var(--navy)}
+.brow .bd{font-size:.85rem;color:var(--dk);flex:1;min-width:200px}
+.brow .ba{width:4px;border-radius:2px;align-self:stretch;flex-shrink:0}
+
+/* VS — Slide 15 */
+.vsg{display:grid;grid-template-columns:1fr auto 1fr;gap:1rem;align-items:start}
+.vc{border-radius:12px;padding:1.8rem 1.3rem;color:#fff}
+.vc.t{background:var(--teal)}.vc.nv{background:var(--navy)}
+.vc h3{font-size:1.4rem;letter-spacing:2px;margin-bottom:.6rem}
+.vc .ph{font-weight:600;margin-bottom:.8rem;opacity:.9;font-size:.95rem}
+.vr{display:flex;gap:.5rem;padding:.45rem 0;border-top:1px solid rgba(255,255,255,.15)}
+.vr .vl{font-weight:600;font-size:.82rem;min-width:105px;opacity:.7}
+.vr .vv{font-size:.88rem}
+.vb{width:48px;height:48px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--navy);font-size:.95rem;align-self:center;box-shadow:0 4px 12px rgba(245,158,11,.3)}
+
+/* Risks/Opps — Slide 16 */
+.rog{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem}
+.roc{border-radius:12px;padding:1.3rem;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.roc h3{font-size:1rem;font-family:'DM Sans',sans-serif;font-weight:700;margin-bottom:.8rem;display:flex;align-items:center;gap:.4rem}
+.roc.rk{border-top:4px solid var(--red)}.roc.rk h3{color:var(--red)}
+.roc.op{border-top:4px solid var(--teal)}.roc.op h3{color:var(--teal)}
+.roc li{padding:.35rem 0;font-size:.88rem}
+
+/* Key takeaways — Slide 17 */
+.kts{display:flex;flex-direction:column;gap:.65rem;margin-top:1.5rem}
+.kt{display:flex;gap:1rem;align-items:center;padding:1.1rem 1.3rem;border-radius:10px;background:rgba(255,255,255,.06);border-left:4px solid var(--gold)}
+.kt .kn{font-family:'DM Serif Display',serif;font-size:1.4rem;color:var(--gold);font-weight:700;flex-shrink:0;width:1.8rem}
+.kt p{font-size:.9rem;color:rgba(255,255,255,.85);line-height:1.5}
+
+footer{background:var(--navy);color:var(--mdG);text-align:center;padding:1.5rem;font-size:.82rem}
+footer a{color:var(--teal);text-decoration:none}
+
+@media(max-width:768px){
+  .vsg{grid-template-columns:1fr;gap:.6rem}.vb{margin:0 auto}
+  .rog{grid-template-columns:1fr}
+  .actors,.flow,.steps,.swift-row{flex-direction:column;align-items:center}
+  .actor,.fs,.step,.swift-box{max-width:100%;min-width:auto}
+  .brow{flex-direction:column;align-items:flex-start}
+}
+html{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+
+<!-- ===== SLIDE 1 : TITRE ===== -->
+<header class="hero">
+  <h1>Stablecoins, dépôts tokenisés<br>et CBDC : comprendre le<br>nouveau système monétaire</h1>
+  <div class="gl"></div>
+  <div class="sub">Mars 2026</div>
+</header>
+
+<!-- ===== SLIDE 2 : INTERCALAIRE 01 ===== -->
+<div class="divider">
+  <div class="sn">01</div>
+  <h2>Comprendre</h2>
+  <div class="gold-bar"></div>
+  <p>Stablecoins, dépôts tokenisés, CBDC : les mécanismes expliqués</p>
+</div>
+
+<!-- ===== SLIDE 3 : POURQUOI ÇA S'ACCÉLÈRE ===== -->
+<section>
+  <div class="container">
+    <div class="st"><div class="ac"></div><h2>Pourquoi le sujet s'accélère</h2><p>Trois forces convergent et créent une fenêtre stratégique majeure.</p></div>
+    <div class="stats">
+      <div class="sc t"><div class="num">230 Md$</div><div class="lbl">de stablecoins en circulation</div></div>
+      <div class="sc n"><div class="num">>90%</div><div class="lbl">sont libellés en dollar US</div></div>
+      <div class="sc g"><div class="num">2026-29</div><div class="lbl">horizon digital euro et Pontes (CBDC wholesale)</div></div>
+    </div>
+    <div class="drivers">
+      <div class="dr"><div class="di t">⚡</div><div>Tokenisation : les marchés financiers se numérisent, la monnaie de règlement doit suivre.</div></div>
+      <div class="dr" style="border-color:var(--deep)"><div class="di d">🛡</div><div>Régulation : MiCA est opérationnel en Europe, le GENIUS Act avance aux États-Unis.</div></div>
+      <div class="dr" style="border-color:var(--goldD)"><div class="di g">♟</div><div>Souveraineté : la domination du dollar numérique inquiète les autorités européennes.</div></div>
+    </div>
+    <div class="tw">Les positions prises aujourd'hui définiront l'architecture monétaire de la prochaine décennie.</div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 4 : TROIS FORMES DE MONNAIE ===== -->
+<section style="background:#fff">
+  <div class="container">
+    <div class="st"><div class="ac"></div><h2>Trois formes de monnaie numérique</h2><p>Ces trois instruments ne sont pas en concurrence — ils couvrent des usages complémentaires.</p></div>
+    <div style="overflow-x:auto">
+    <table class="cmp">
+      <thead><tr><th class="hn" style="min-width:110px"></th><th class="ht">Stablecoin</th><th class="hd">Dépôt tokenisé</th><th class="hn">CBDC</th></tr></thead>
+      <tbody>
+        <tr><td>Émetteur</td><td>Entité privée (Circle, SG-FORGE…)</td><td>Banque commerciale</td><td>Banque centrale</td></tr>
+        <tr><td>Nature</td><td>Token adossé à des réserves fiat</td><td>Dépôt bancaire sur DLT</td><td>Créance directe sur la BC</td></tr>
+        <tr><td>Confiance</td><td>Réserves + audit + régulation</td><td>Garantie dépôts + prudentiel</td><td>Souveraineté de l'État</td></tr>
+        <tr><td>Réseau</td><td>Blockchains publiques</td><td>DLT privée / permissionnée</td><td>Infrastructure dédiée BC</td></tr>
+        <tr><td>Disponibilité</td><td>24/7, mondial</td><td>Heures bancaires / fermé</td><td>Variable selon design</td></tr>
+        <tr><td>Cas d'usage</td><td>Paiements, cross-border, DeFi</td><td>Règlement interbanque</td><td>Wholesale, paiements retail</td></tr>
+        <tr><td>Exemple</td><td>USDC, EURCV, PYUSD</td><td>JPM Coin / Kinexys</td><td>Digital euro, Pontes</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="tw">Le futur système monétaire numérique sera hybride : ces trois instruments coexisteront.</div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 5 : COMMENT FONCTIONNE UN STABLECOIN ===== -->
+<section>
+  <div class="container">
+    <div class="st"><div class="ac"></div><h2>Comment fonctionne un stablecoin</h2><p>Le cycle complet : de l'émission au rachat. Chaque token en circulation est adossé 1:1 à une réserve.</p></div>
+
+    <h4 style="color:var(--navy);margin-bottom:.5rem;font-family:'DM Sans',sans-serif">Les acteurs de l'écosystème</h4>
+    <div class="actors">
+      <div class="actor t"><h5>Utilisateur</h5>Entreprise ou individu qui achète/utilise des stablecoins</div>
+      <span class="fa">→</span>
+      <div class="actor dp"><h5>Émetteur</h5>Circle, SG-FORGE… Reçoit les fonds, émet les tokens</div>
+      <span class="fa">→</span>
+      <div class="actor nv"><h5>Custodian</h5>Banque dépositaire. Conserve les réserves (ex. BNY, JPM)</div>
+      <span class="fa">→</span>
+      <div class="actor gd"><h5>Réserves</h5>Bons du Trésor US, dépôts bancaires, repo overnight</div>
+      <span class="fa">→</span>
+      <div class="actor t"><h5>Blockchain</h5>Ethereum, Solana… Registre public des tokens</div>
+      <span class="fa">→</span>
+      <div class="actor dp"><h5>Marché</h5>Échanges, paiements, DeFi</div>
+    </div>
+
+    <h4 style="color:var(--navy);margin-bottom:.5rem;font-family:'DM Sans',sans-serif">Le cycle en 4 étapes</h4>
+    <div class="steps">
+      <div class="step"><div class="step-top t"></div><div class="step-body"><span class="snum t">1</span><h4>ÉMISSION</h4><p>L'utilisateur dépose des dollars (ou euros). L'émetteur émet des tokens 1:1 sur blockchain.</p></div></div>
+      <div class="step"><div class="step-top nv"></div><div class="step-body"><span class="snum nv">2</span><h4>RÉSERVES</h4><p>Les fonds reçus sont placés en actifs sûrs (T-bills, dépôts). Le custodian les conserve.</p></div></div>
+      <div class="step"><div class="step-top dp"></div><div class="step-body"><span class="snum dp">3</span><h4>CIRCULATION</h4><p>Les tokens circulent librement sur blockchain : paiements, transferts, trading, DeFi.</p></div></div>
+      <div class="step"><div class="step-top gd"></div><div class="step-body"><span class="snum gd">4</span><h4>RACHAT</h4><p>Le détenteur rend ses tokens à l'émetteur et récupère ses dollars/euros 1:1.</p></div></div>
+    </div>
+    <div class="tw">Chaque token en circulation a un équivalent en réserve. C'est cette parité 1:1 qui garantit la stabilité.</div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 6 : PAIEMENT CROSS-BORDER ===== -->
+<section style="background:#fff">
+  <div class="container">
+    <div class="st"><div class="ac"></div><h2>Exemple : un paiement cross-border</h2><p>France → Singapour : comparaison virement SWIFT classique vs paiement en stablecoin.</p></div>
+
+    <h4 style="color:var(--red);margin-bottom:.4rem;font-family:'DM Sans',sans-serif">Virement SWIFT classique</h4>
+    <div class="swift-row">
+      <div class="swift-box gr">Banque A<br>(France)</div><span class="fa" style="color:var(--mdG)">→</span>
+      <div class="swift-box gr">Banque correspondante</div><span class="fa" style="color:var(--mdG)">→</span>
+      <div class="swift-box gr">Banque correspondante 2</div><span class="fa" style="color:var(--mdG)">→</span>
+      <div class="swift-box gr">Banque B<br>(Singapour)</div>
+    </div>
+    <p class="swift-note red">2-5 jours · 15-50$ de frais · Opaque · Heures ouvrées uniquement</p>
+
+    <h4 style="color:var(--teal);margin:1.5rem 0 .4rem;font-family:'DM Sans',sans-serif">Paiement en stablecoin (EURCV)</h4>
+    <div class="flow">
+      <div class="fs t"><h4>Entreprise A (France)</h4><p>Convertit 100K€ en EURCV</p></div><span class="fa">→</span>
+      <div class="fs nv"><h4>Blockchain</h4><p>Transfert instantané 24/7 — Coût : ~0,01€</p></div><span class="fa">→</span>
+      <div class="fs dp"><h4>Entreprise B (Singapour)</h4><p>Reçoit les EURCV en secondes</p></div><span class="fa">→</span>
+      <div class="fs gd"><h4>Conversion</h4><p>Échange EURCV contre SGD via DEX ou banque</p></div>
+    </div>
+    <p class="swift-note tl">Quasi-instantané · ~0,01€ · 24/7 · Traçable on-chain · Programmable</p>
+    <div class="tw">Le stablecoin réduit le nombre d'intermédiaires, le coût et le délai de façon radicale.</div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 7 : DÉPÔT TOKENISÉ ===== -->
+<section>
+  <div class="container">
+    <div class="st"><div class="ac"></div><h2>Comment fonctionne un dépôt tokenisé</h2><p>Un dépôt tokenisé est un dépôt bancaire classique représenté sous forme de token sur une DLT permissionnée.</p></div>
+    <div class="steps">
+      <div class="step"><div class="step-top t"></div><div class="step-body"><span class="snum t">1</span><h4>DÉPÔT</h4><p>Le client dépose des fonds dans sa banque, comme d'habitude.</p></div></div>
+      <div class="step"><div class="step-top dp"></div><div class="step-body"><span class="snum dp">2</span><h4>TOKENISATION</h4><p>La banque émet un token sur DLT privée représentant ce dépôt.</p></div></div>
+      <div class="step"><div class="step-top nv"></div><div class="step-body"><span class="snum nv">3</span><h4>TRANSFERT</h4><p>Le token circule entre banques sur le réseau DLT pour des règlements interbanques.</p></div></div>
+      <div class="step"><div class="step-top gd"></div><div class="step-body"><span class="snum gd">4</span><h4>DESTRUCTION</h4><p>Au moment du rachat, le token est détruit et le solde bancaire mis à jour.</p></div></div>
+    </div>
+    <div class="diffbox">
+      <h4>Différences clés avec un stablecoin</h4>
+      <ul>
+        <li>Le token reste dans le périmètre bancaire — pas sur blockchain publique</li>
+        <li>Le cadre prudentiel (Bâle, garantie des dépôts) s'applique</li>
+        <li>Le réseau est fermé (DLT permissionnée entre banques)</li>
+        <li>L'utilisateur final ne détient pas le token — c'est un outil interbanque</li>
+      </ul>
+    </div>
+    <div class="tw">Le dépôt tokenisé modernise la monnaie bancaire sans quitter le cadre prudentiel.</div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 8 : CBDC WHOLESALE ===== -->
+<section style="background:#fff">
+  <div class="container">
+    <div class="st"><div class="ac"></div><h2>CBDC wholesale : le règlement tokenisé</h2><p>Comment Pontes (BCE) permettra de régler des titres tokenisés en monnaie de banque centrale.</p></div>
+
+    <div class="cbdc-layer">
+      <h4>Couche actifs (DLT)</h4>
+      <div class="flow">
+        <div class="fs t"><h4>Émetteur titre</h4><p>Émet une obligation tokenisée sur DLT</p></div><span class="fa">→</span>
+        <div class="fs dp"><h4>DLT marché</h4><p>Le titre tokenisé est échangé entre participants</p></div><span class="fa">→</span>
+        <div class="fs nv"><h4>Investisseur</h4><p>Achète le titre tokenisé</p></div><span class="fa">→</span>
+        <div class="fs gd"><h4>Pontes (BCE)</h4><p>Fournit la monnaie de banque centrale pour le règlement</p></div>
+      </div>
+    </div>
+
+    <div class="cbdc-layer money">
+      <h4>Couche monétaire (règlement)</h4>
+      <div class="flow">
+        <div class="fs nv"><h4>Banque de l'investisseur</h4><p>Verse la monnaie BC via Pontes</p></div><span class="fa">→</span>
+        <div class="fs t"><h4>Règlement DvP</h4><p>Livraison du titre CONTRE paiement en monnaie BC (Delivery vs Payment)</p></div><span class="fa">→</span>
+        <div class="fs dp"><h4>Banque de l'émetteur</h4><p>Reçoit la monnaie BC. Le titre est transféré à l'investisseur.</p></div>
+      </div>
+    </div>
+
+    <div class="cbdc-note">
+      <strong>Pourquoi c'est important :</strong> sans CBDC wholesale, le règlement d'actifs tokenisés se ferait en stablecoin privé — ce qui poserait un risque de contrepartie et de souveraineté. Pontes maintient l'ancre publique.
+    </div>
+    <div class="tw">La CBDC wholesale garantit que la monnaie de banque centrale reste le rail de règlement des marchés tokenisés.</div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 9 : ARCHITECTURE HYBRIDE ===== -->
+<section>
+  <div class="container">
+    <div class="st"><div class="ac"></div><h2>L'architecture hybride de demain</h2><p>Comment stablecoins, dépôts tokenisés et CBDC s'articulent dans le futur système monétaire.</p></div>
+    <div class="layers">
+      <div class="layer nv"><h4>COUCHE PUBLIQUE — Monnaie de banque centrale</h4><p>CBDC wholesale (Pontes) · Digital euro retail · Ancre de confiance du système</p></div>
+      <div class="larr">↓ confiance &amp; ancrage</div>
+      <div class="layer dp"><h4>COUCHE BANCAIRE — Monnaie commerciale tokenisée</h4><p>Dépôts tokenisés (JPM Coin, Kinexys) · Règlement interbanque · Cadre prudentiel</p></div>
+      <div class="larr">↓ interopérabilité</div>
+      <div class="layer t"><h4>COUCHE PRIVÉE — Stablecoins régulés</h4><p>USDC, EURCV, PYUSD · Paiements, cross-border, DeFi · Blockchains publiques · Régulé par MiCA</p></div>
+    </div>
+    <div class="tw">La monnaie publique ancre le système, la monnaie bancaire l'irrigue, les stablecoins le connectent au monde on-chain.</div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 10 : INTERCALAIRE 02 ===== -->
+<div class="divider">
+  <div class="sn">02</div>
+  <h2>Les acteurs</h2>
+  <div class="gold-bar"></div>
+  <p>Qui se positionne et comment dans le nouveau paysage monétaire</p>
+</div>
+
+<!-- ===== SLIDE 11 : BANQUES FRANÇAISES ===== -->
+<section>
+  <div class="container">
+    <div class="st"><div class="ac"></div><h2>Banques françaises : trois stratégies</h2></div>
+    <div class="cards">
+      <div class="card">
+        <div class="ch t"><div><h3>SG-FORGE</h3><small>Société Générale</small></div></div>
+        <span class="ctag t">Émetteur offensif</span>
+        <div class="cb"><ul><li>EURCV + USDCV : stablecoins MiCA</li><li>Multi-chain : Ethereum, Solana, Stellar</li><li>Pont entre TradFi et finance tokenisée</li></ul></div>
+      </div>
+      <div class="card">
+        <div class="ch dp"><h3>BNP Paribas</h3></div>
+        <span class="ctag dp">Consortium + Infra</span>
+        <div class="cb"><ul><li>Consortium 10 banques EU pour stablecoin euro</li><li>AssetFoundry : tokenisation de fonds</li><li>Pilote CBDC wholesale Eurosystème</li></ul></div>
+      </div>
+      <div class="card">
+        <div class="ch nv"><div><h3>Crédit Agricole</h3><small>CACEIS</small></div></div>
+        <span class="ctag nv">Custody institutionnel</span>
+        <div class="cb"><ul><li>Plan ACT 2028 : crypto pour institutionnels</li><li>Conservation + exécution sécurisée</li><li>Posture prudente, pas émetteur</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 12 : BANQUES AMÉRICAINES ===== -->
+<section style="background:#fff">
+  <div class="container">
+    <div class="st"><div class="ac"></div><h2>Banques américaines : cinq approches</h2><p>Le marché US est tiré par l'innovation bancaire privée, pas par la Fed.</p></div>
+    <div class="brows">
+      <div class="brow"><div class="ba" style="background:var(--teal)"></div><div class="bn">J.P. Morgan</div><span class="bt t">Deposit token leader</span><div class="bd">Kinexys / JPM Coin : règlement 24/7. Préfère les dépôts tokenisés.</div></div>
+      <div class="brow"><div class="ba" style="background:var(--deep)"></div><div class="bn">Citi</div><span class="bt dp">Plateforme complète</span><div class="bd">Stablecoin en étude + tokenized deposits. Vision la plus large.</div></div>
+      <div class="brow"><div class="ba" style="background:var(--navy)"></div><div class="bn">Bank of America</div><span class="bt nv">Attentiste</span><div class="bd">Travaille sur un stablecoin. Attend la clarté réglementaire.</div></div>
+      <div class="brow"><div class="ba" style="background:var(--teal)"></div><div class="bn">BNY</div><span class="bt t">Infrastructure</span><div class="bd">Custody, paiements, collatéral digital. Le « gardien » du système.</div></div>
+      <div class="brow"><div class="ba" style="background:var(--navy)"></div><div class="bn">Goldman Sachs</div><span class="bt nv">Tokenisation marché</span><div class="bd">Tokens de fonds monétaires. Infrastructure de marché et règlement.</div></div>
+    </div>
+    <div class="tw">77,9% des banques US ne prévoient pas d'émettre un stablecoin sur 3 ans (Fed survey 2025).</div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 13 : BANQUES CENTRALES ===== -->
+<section>
+  <div class="container">
+    <div class="st"><div class="ac"></div><h2>Banques centrales : rôle et objectifs</h2><p>Les banques centrales veulent maintenir la monnaie publique comme ancre du système tokenisé.</p></div>
+    <div class="cards">
+      <div class="card"><div class="ch t"><h3>BCE / Eurosystème</h3></div><div class="cb"><ul><li>Digital euro retail → possible 2029</li><li>Pontes T3 2026 : CBDC wholesale</li><li>Souveraineté monétaire = priorité n°1</li></ul></div></div>
+      <div class="card"><div class="ch dp"><h3>Banque de France</h3></div><div class="cb"><ul><li>Active sur CBDC de gros</li><li>CBDC + monnaie bancaire tokenisée</li><li>Encourage les stablecoins euro</li></ul></div></div>
+      <div class="card"><div class="ch nv"><h3>Réserve fédérale</h3></div><div class="cb"><ul><li>Pas de CBDC retail sans loi</li><li>Rôle analytique et prudentiel</li><li>Développement porté par le privé</li></ul></div></div>
+    </div>
+    <div class="tw">La monnaie publique reste l'ancre — mais elle doit se moderniser pour rester pertinente.</div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 14 : INTERCALAIRE 03 ===== -->
+<div class="divider">
+  <div class="sn">03</div>
+  <h2>Stratégie</h2>
+  <div class="gold-bar"></div>
+  <p>Trajectoires, risques et enjeux pour les banques</p>
+</div>
+
+<!-- ===== SLIDE 15 : EUROPE vs US ===== -->
+<section style="background:#fff">
+  <div class="container">
+    <div class="st"><div class="ac"></div><h2>Europe vs États-Unis</h2></div>
+    <div class="vsg">
+      <div class="vc t">
+        <h3>EUROPE</h3>
+        <div class="ph">Souveraineté monétaire d'abord</div>
+        <div class="vr"><span class="vl">CBDC retail</span><span class="vv">Digital euro (2027-29)</span></div>
+        <div class="vr"><span class="vl">CBDC wholesale</span><span class="vv">Pontes T3 2026</span></div>
+        <div class="vr"><span class="vl">Stablecoins</span><span class="vv">Complément régulé (MiCA)</span></div>
+        <div class="vr"><span class="vl">Acteur moteur</span><span class="vv">BCE / Eurosystème</span></div>
+      </div>
+      <div class="vb">VS</div>
+      <div class="vc nv">
+        <h3>ÉTATS-UNIS</h3>
+        <div class="ph" style="color:var(--gold)">Innovation privée d'abord</div>
+        <div class="vr"><span class="vl">CBDC retail</span><span class="vv">Aucun projet</span></div>
+        <div class="vr"><span class="vl">CBDC wholesale</span><span class="vv">Pas de programme fédéral</span></div>
+        <div class="vr"><span class="vl">Stablecoins</span><span class="vv">Moteur principal du marché</span></div>
+        <div class="vr"><span class="vl">Acteur moteur</span><span class="vv">Grandes banques privées</span></div>
+      </div>
+    </div>
+    <div class="tw">L'Europe mise sur le cadre public. Les US laissent le marché avancer. Les deux comportent des risques.</div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 16 : RISQUES ET OPPORTUNITÉS ===== -->
+<section>
+  <div class="container">
+    <div class="st"><div class="ac"></div><h2>Risques et opportunités pour les banques</h2></div>
+    <div class="rog">
+      <div class="roc rk"><h3>⚠️ RISQUES</h3><ul>
+        <li>Désintermédiation par stablecoins non-bancaires</li>
+        <li>Dépendance à des infra privées étrangères</li>
+        <li>Perte de contrôle sur les rails de paiement</li>
+        <li>Domination du dollar numérique en Europe</li>
+      </ul></div>
+      <div class="roc op"><h3>💡 OPPORTUNITÉS</h3><ul>
+        <li>Devenir émetteur de monnaie tokenisée</li>
+        <li>Moderniser paiements et trésorerie</li>
+        <li>Capturer custody, réserves, collatéral</li>
+        <li>Construire les rails de la finance tokenisée</li>
+      </ul></div>
+    </div>
+    <div class="tw">L'enjeu central : rester au cœur de la chaîne de valeur monétaire à l'ère de la tokenisation.</div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 17 : CE QU'IL FAUT RETENIR ===== -->
+<section style="background:linear-gradient(135deg,var(--navy),#132952);padding:4rem 0">
+  <div class="container">
+    <h2 style="color:#fff;font-size:1.6rem;text-align:center">CE QU'IL FAUT RETENIR</h2>
+    <div class="gl"></div>
+    <div class="kts">
+      <div class="kt"><div class="kn">1</div><p>Le système monétaire numérique sera hybride : stablecoins + dépôts tokenisés + CBDC coexisteront, chacun avec son rôle.</p></div>
+      <div class="kt" style="border-color:var(--teal)"><div class="kn" style="color:var(--teal)">2</div><p>Les stablecoins sont déjà opérationnels et réduisent les frictions des paiements. Mais ils sont dominés par le dollar.</p></div>
+      <div class="kt"><div class="kn">3</div><p>L'Europe construit un cadre souverain (MiCA, Pontes, digital euro). Les US laissent le marché privé avancer.</p></div>
+      <div class="kt" style="border-color:var(--teal)"><div class="kn" style="color:var(--teal)">4</div><p>Les banques centrales veulent maintenir la monnaie publique comme ancre — les CBDC wholesale sont le champ de bataille.</p></div>
+      <div class="kt"><div class="kn">5</div><p>L'enjeu n°1 pour les banques : rester au cœur de la chaîne de valeur monétaire, ou risquer la désintermédiation.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer><p>Analyse stratégique — Mars 2026</p></footer>
+</body>
+</html>
